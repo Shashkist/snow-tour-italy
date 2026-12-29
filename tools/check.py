@@ -60,9 +60,9 @@ def check_page(page: Path):
             problems.append(f"{rel}: {ref} points outside the site")
     if "lb" not in p.ids:
         problems.append(f'{rel}: lightbox <div id="lb"><img alt=""></div> is missing')
-    if not any(r.endswith("assets/css/site.css") for r in p.refs):
+    if not any(r.split("?")[0].endswith("assets/css/site.css") for r in p.refs):
         problems.append(f"{rel}: shared stylesheet assets/css/site.css not linked")
-    if not any(r.endswith("assets/js/site.js") for r in p.refs):
+    if not any(r.split("?")[0].endswith("assets/js/site.js") for r in p.refs):
         problems.append(f"{rel}: shared script assets/js/site.js not linked")
     for dl, text in p.deadlines:
         try:
