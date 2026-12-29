@@ -4,7 +4,7 @@ Read this before any change to colours, sizes, layout, buttons or anything visua
 
 ## Who looks at this site
 - Russian-speaking people in Israel, about 90% of them **on a phone**, opening a link from WhatsApp or Instagram. Design for a **390px wide screen first**, then make sure the 980px desktop still looks fine.
-- The page has one job: make them trust the tour and **write to Anna or Nicole on WhatsApp**. Every design decision serves that job.
+- The page has one job: make them trust the tour and **write to Anna on WhatsApp**. Every design decision serves that job.
 
 ## Design tokens: use these, don't invent new values
 | Token | Light | Dark | Use |
@@ -21,6 +21,13 @@ Read this before any change to colours, sizes, layout, buttons or anything visua
 - The site supports **dark mode** (`prefers-color-scheme`). Use the variables, never hard-coded colours, so both themes keep working. If a new colour is truly needed, add a variable in `:root` **and** in both dark-mode blocks.
 - White text is only OK on `--accent`, `--accent2` or the dark hero. Never put `#fff` text on `var(--card)`.
 - Fonts: the system stack only. No web fonts, no CDNs.
+
+## The current landing (`body.v2`, `assets/css/tour.css`)
+- Its own rules come on top of this file: `--blue` for blue text (it is lighter in dark mode; `--accent2` as text is too dim there), `--glow` for the WhatsApp glow, `.wrap` 1080px, sections 64px (48px on a phone).
+- **The primary action here is the green WhatsApp button**, not the orange one. The glow (`.glow`) belongs to the first screen and the last block only; the pinned `.stick` button appears between them on phones.
+- Euro amounts are quiet text (`.v2 .eur`), not a glowing pill.
+- Use logical properties (`margin-inline-start`, `inset-inline`), so the Hebrew page mirrors itself without extra rules.
+- `#spa` and `#memories` are always dark, in both themes.
 
 ## Type and spacing scale
 - Hero h1 `clamp(40px,10vw,76px)`; h2 `clamp(26px,5vw,38px)`; h3 20px. Body 16px/1.55. Captions 13–14px.

@@ -62,3 +62,5 @@ footer{padding:40px 0 60px;text-align:center;color:var(--muted);font-size:14px}
 [dir=rtl] .steps li{padding:10px 48px 10px 0}
 [dir=rtl] .steps li::before{left:auto;right:0}
 [dir=rtl] body{font-family:"Segoe UI",Arial,"Noto Sans Hebrew",sans-serif}
+/* Past tour: a bar on top that leads to the current one */
+.pastbar{display:block;background:#10243a;color:#fff;text-decoration:none;padding:16px 18px;padding-inline-end:170px;font-size:15px;line-height:1.35}

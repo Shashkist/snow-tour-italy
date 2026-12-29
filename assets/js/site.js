@@ -18,4 +18,14 @@
       if (d > 0) el.textContent = el.getAttribute('data-text').replace('{d}', d);
     } catch (e) {}
   });
+  // Phone: the pinned WhatsApp button shows only between the first screen and the last call.
+  var st = document.querySelector('.stick'), hero = document.querySelector('.hero'), last = document.getElementById('contacts');
+  if (st && hero && last && 'IntersectionObserver' in window) {
+    var seen = new Set([hero]);
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) seen.add(e.target); else seen.delete(e.target); });
+      st.classList.toggle('on', seen.size === 0);
+    });
+    io.observe(hero); io.observe(last);
+  }
 })();

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Validate the static site before a preview/deploy. Prints OK or a list of problems (exit 1).
 
-Checks every tour page (root index.html + */index.html):
+Checks every tour page (root index.html + every */index.html, translations included):
   - no inline base64 images (they made the page 4.4 MB)
   - every local src/href/url() target exists
   - lightbox element and shared assets are wired
@@ -73,7 +73,8 @@ def check_page(page: Path):
             problems.append(f"{rel}: countdown data-text must contain {{d}}")
 
 
-pages = [ROOT / "index.html"] + sorted(p for p in ROOT.glob("*/index.html") if p.parent.name not in ("tools", "assets"))
+pages = [ROOT / "index.html"] + sorted(p for p in ROOT.rglob("index.html")
+                                      if p.parent != ROOT and p.relative_to(ROOT).parts[0] not in ("tools", "assets", ".git"))
 for pg in pages:
     check_page(pg)
 
@@ -88,7 +89,7 @@ def money(page: Path) -> list:
     return sorted(re.sub(r"\D", "", n) + cur for n, cur in MONEY.findall(text))
 
 
-for tr in sorted(ROOT.glob("*/index.html")):
+for tr in sorted(ROOT.rglob("index.html")):
     if tr.parent.name in ("he", "en") and (tr.parent.parent / "index.html").exists():
         src = tr.parent.parent / "index.html"
         a, b = money(src), money(tr)
