@@ -1,7 +1,7 @@
 # Site editing guide (for the editing agent)
 
 This repo is a static site served by GitHub Pages from `main` (root folder).
-Live: https://shashkist.github.io/snow-tour-france/
+Live: https://shashkist.github.io/snow-tour-italy/
 
 Edits are requested in Russian by the tour organisers (Anna, Ilia) through a Telegram bot.
 Each request runs on its own branch. The person sees a preview and approves it before anything reaches `main`.
@@ -12,13 +12,15 @@ Each request runs on its own branch. The person sees a preview and approves it b
 index.html              CURRENT tour: Snow Tour Italy Edition, 14–19 March 2027 (Russian)
 he/index.html           the same page in Hebrew
 img/                    photos of the current tour
-france-2026/            PAST tour (France, December 2026): index.html, he/index.html, img/. An archive: edit only when asked
+img/past-france.jpg     picture of the France card in #past
 assets/css/site.css     tokens and base blocks for ALL pages
 assets/css/tour.css     look of the current landing (<body class="v2">), loaded after site.css
 assets/js/site.js       lightbox, countdown, the pinned WhatsApp button on phones
 tools/check.py          validator: run it after every edit, it must print OK
 DESIGN.md               design system + web-designer rules: READ IT for any visual change
 ```
+
+The past France tour is a **separate site**, https://shashkist.github.io/snow-tour-france/ (repo `snow-tour-france`). It can't be edited from here: if asked, say so and suggest writing to Ilia.
 
 "The site", "the page", "the tour" without a name always means the current tour: `index.html` + `he/index.html`.
 
@@ -35,7 +37,7 @@ DESIGN.md               design system + web-designer rules: READ IT for any visu
 
 1. **Change only what was asked.** Don't rewrite text, restyle or "improve" anything nobody mentioned.
 2. **Keep facts consistent across the page.** The same fact usually appears in several places. Update every one of them:
-   - **Dates:** `<title>`, `description` and `og:` tags in `<head>`, `.when` on the first screen, the days in `#program`, `#flights`, the footer, the banner (`.pastbar`) on both France pages.
+   - **Dates:** `<title>`, `description` and `og:` tags in `<head>`, `.when` on the first screen, the days in `#program`, `#flights`, the footer.
    - **Prices:** `.from` on the first screen (= the cheapest room), `description` and `og:description` in `<head>`, both room cards in `#rooms` (Twin = Double + the surcharge written under its price), the single supplement (`.sum`), the deposit in `#book`. Every ₪ price that has a `<span class="eur">≈ … €</span>` next to it gets a new euro amount too: ₪ ÷ 3.6, rounded to 10. **Recalculate every total** and say in your summary which numbers you changed.
    - **Contacts:** every `wa.me` link (first screen, both rooms, `#anna`, `#contacts`, the pinned `.stick` button) and the visible number in `#anna`.
    - **Included / extra:** `#incl`, `#spa`, `#practice`, the lead of `#rooms`, `#flights`.
@@ -45,7 +47,7 @@ DESIGN.md               design system + web-designer rules: READ IT for any visu
 
 ## Hebrew version (he/index.html)
 
-The current tour has a Hebrew copy at `he/index.html` (`lang="he" dir="rtl"`, URL `…/snow-tour-france/he/`). The yellow `<a class="lang">` button switches between the two languages. The France archive has the same pair.
+The current tour has a Hebrew copy at `he/index.html` (`lang="he" dir="rtl"`, URL `…/snow-tour-italy/he/`). The yellow `<a class="lang">` button switches between the two languages.
 - **Every change to `index.html` must also go into `he/index.html`:** text, prices, dates, photos, sections. Do both in the same request. `tools/check.py` fails if the prices of the two pages differ.
 - Hebrew style:
   - natural, correct Hebrew, addressing the reader in the plural (כתבו, בחרו), not in the masculine singular;
@@ -106,14 +108,14 @@ Base blocks (work on every page):
 
 ## Adding a new tour
 
-A new tour that **replaces** the current one: only when asked in so many words. Move the current pages and their photos into a folder (as `france-2026/` was made), add the `.pastbar` banner, put a card into `#past`, then build the new page at the root.
+A new tour that **replaces** the current one: only when asked in so many words. Move the current pages and their photos into a folder (e.g. `italy-2027/`), add the `.pastbar` banner, put a card into `#past`, then build the new page at the root.
 
 A tour **beside** the current one:
 1. Create `<tour-slug>/index.html` with a short latin slug, e.g. `georgia-2027`, modelled on the root page.
 2. Fix the asset paths for the subfolder: `../assets/css/site.css`, `../assets/css/tour.css`, `../assets/js/site.js`. Photos go in `<tour-slug>/img/` and are referenced as `img/…`.
 3. Replace all the content. Remove sections that don't apply instead of leaving placeholder text.
 4. Keep the `<div id="lb"><img alt=""></div>` element before the script (the lightbox needs it).
-5. Its URL will be `https://shashkist.github.io/snow-tour-france/<tour-slug>/`.
+5. Its URL will be `https://shashkist.github.io/snow-tour-italy/<tour-slug>/`.
 6. Only link it from other tours if you're asked to.
 
 ## Before you finish
