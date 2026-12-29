@@ -29,7 +29,8 @@
 .v2 nav::-webkit-scrollbar{display:none}
 .v2 nav a{color:#fff;text-decoration:none;font-weight:600;font-size:15px;white-space:nowrap;padding:11px 10px;border-radius:10px}
 .v2 nav a:hover,.v2 nav a:focus-visible{background:rgba(255,255,255,.18)}
-.v2 .lang{position:static;font-size:15px;padding:0 16px;min-height:44px;box-shadow:none;border:0}
+.v2 .lang{position:static;font-size:15px;padding:0 16px;min-height:44px;box-shadow:none;border:1px solid rgba(255,255,255,.5);background:rgba(255,255,255,.16);color:#fff;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.v2 .lang:hover,.v2 .lang:focus-visible{background:rgba(255,255,255,.3);outline:none}
 .v2 .hero .title{margin-top:2vh}
 .v2 .hero h1{font-size:clamp(46px,14.2vw,132px);font-weight:900;letter-spacing:-.05em;line-height:.9;margin:0 0 14px;text-shadow:0 4px 30px rgba(4,14,30,.45)}
 .v2 .hero h1 span{display:block;width:max-content;max-width:100%}
