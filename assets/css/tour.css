@@ -38,7 +38,7 @@
 .v2 .hero .where::before{content:"";display:block;width:84px;height:5px;margin-bottom:14px;background:linear-gradient(90deg,#1f9d55 33.3%,#fff 33.3% 66.6%,#e0343c 66.6%)}
 .v2 .offer{margin-top:auto;padding-bottom:26px}
 .v2 .when{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 22px;font-size:clamp(21px,3.4vw,30px);margin-bottom:16px}
-.v2 .when b{font-weight:800}
+.v2 .when b{font-weight:900;font-size:clamp(32px,9vw,52px);line-height:1.05;letter-spacing:-.03em;text-shadow:0 2px 16px rgba(4,14,30,.7)}
 .v2 .from{font-weight:800}
 .v2 .hero .eur{color:#fff;opacity:.88;font-size:.72em}
 .v2 .cta{align-items:center;display:flex;flex-wrap:wrap;gap:12px;margin-bottom:22px}
